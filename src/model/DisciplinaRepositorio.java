@@ -18,6 +18,9 @@ public class DisciplinaRepositorio {
 	public void adicionar(Disciplina disciplina) {
 		disciplinas.add(disciplina);
 	}
+	public boolean remover(Disciplina disciplina) {
+	    return disciplinas.remove(disciplina);
+	}
 
 	public boolean existeCodigo(String codigo) {
 		return buscarPorCodigo(codigo) != null;

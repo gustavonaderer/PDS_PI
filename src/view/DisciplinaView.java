@@ -28,7 +28,7 @@ import model.Disciplina;
  * Tela de cadastro de disciplinas (View do MVC).
  *
  * Esta classe só cuida da parte visual: ela mostra os componentes e repassa
- * os eventos para o controller. Nenhuma regra de negócio fica aqui.
+ * os eventos para o controller. Nenhuma regra de negócio fica aqui.		
  */
 public class DisciplinaView extends JFrame {
 
@@ -47,6 +47,7 @@ public class DisciplinaView extends JFrame {
 
 	private final JButton btnSalvar = new JButton("Cadastrar");
 	private final JButton btnNovo = new JButton("Limpar / Novo");
+	private final JButton btnExcluir = new JButton("Excluir");
 
 	private final DefaultTableModel modeloTabela = new DefaultTableModel(COLUNAS, 0) {
 		private static final long serialVersionUID = 1L;
@@ -94,6 +95,11 @@ public class DisciplinaView extends JFrame {
 		gbc.gridwidth = 2;
 		gbc.fill = GridBagConstraints.HORIZONTAL;
 		painel.add(botoes, gbc);
+		
+		btnExcluir.setEnabled(false); // só habilita quando uma disciplina está selecionada
+		botoes.add(btnExcluir);
+		botoes.add(btnNovo);
+		botoes.add(btnSalvar);	
 
 		return painel;
 	}
@@ -194,6 +200,7 @@ public class DisciplinaView extends JFrame {
 		btnSalvar.setText("Cadastrar");
 		tabela.clearSelection();
 		txtCodigo.requestFocusInWindow();
+		btnExcluir.setEnabled(false);
 	}
 
 	public void atualizarTabela(List<Disciplina> disciplinas) {
@@ -204,6 +211,17 @@ public class DisciplinaView extends JFrame {
 					d.getCargaHoraria(), d.getLimiteFaltas() });
 		}
 	}
+	/** Pergunta se o usuário confirma a exclusão. Retorna true se ele clicou em "Sim". */
+	public boolean confirmarExclusao(Disciplina d) {
+	    int opcao = JOptionPane.showConfirmDialog(this,
+	            "Deseja realmente excluir a disciplina " + d + "?",
+	            "Confirmar exclusão", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+	    return opcao == JOptionPane.YES_OPTION;
+	}
+
+	public void addExcluirListener(ActionListener listener) {
+	    btnExcluir.addActionListener(listener);
+	}	
 
 	public void mostrarErro(String mensagem) {
 		JOptionPane.showMessageDialog(this, mensagem, "Atenção", JOptionPane.WARNING_MESSAGE);
@@ -225,5 +243,9 @@ public class DisciplinaView extends JFrame {
 
 	public void addSelecaoTabelaListener(ListSelectionListener listener) {
 		tabela.getSelectionModel().addListSelectionListener(listener);
+	}
+
+	public JButton getBtnExcluir() {
+		return btnExcluir;
 	}
 }

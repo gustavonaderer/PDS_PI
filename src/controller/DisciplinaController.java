@@ -23,6 +23,7 @@ public class DisciplinaController {
 
 		view.addSalvarListener(e -> salvar());
 		view.addNovoListener(e -> novo());
+		view.addExcluirListener(e -> excluir());
 		view.addSelecaoTabelaListener(e -> {
 			if (!e.getValueIsAdjusting()) {
 				selecionar();
@@ -31,7 +32,20 @@ public class DisciplinaController {
 
 		view.atualizarTabela(repositorio.listar());
 	}
-
+	private void excluir() {
+	    if (emEdicao == null) {
+	        view.mostrarErro("Selecione uma disciplina na tabela para excluir.");
+	        return;
+	    }
+	    if (!view.confirmarExclusao(emEdicao)) {
+	        return;
+	    }
+	    repositorio.remover(emEdicao);
+	    view.atualizarTabela(repositorio.listar());
+	    novo();
+	    view.mostrarSucesso("Disciplina excluída com sucesso!");
+	}
+	
 	private void novo() {
 		emEdicao = null;
 		view.limparFormulario();
@@ -78,6 +92,7 @@ public class DisciplinaController {
 			}
 			repositorio.adicionar(new Disciplina(codigo, nome, docente, periodo, horario, sala, cargaHoraria));
 			view.mostrarSucesso("Disciplina cadastrada com sucesso!");
+			
 		} else {
 			emEdicao.setNome(nome);
 			emEdicao.setDocente(docente);
